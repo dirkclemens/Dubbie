@@ -4,6 +4,8 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(.teal)
         }
+        .defaultSize(width: 1300, height: 850)
     }
 }
