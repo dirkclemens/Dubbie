@@ -1,6 +1,6 @@
 # Dubbie
 
-Doppelte und ähnliche Fotos und Videos finden, prüfen und nachvollziehbar ablegen. Native SwiftUI-App für macOS 15 oder neuer, für Apple Silicon und Intel.
+Doppelte und ähnliche Fotos und Videos finden, prüfen und nachvollziehbar ablegen. Native SwiftUI-App für macOS 15 oder neuer, für Apple Silicon und Intel. Die Oberfläche gibt es auf Deutsch und Englisch.
 
 ![Dubbie mit einer Gruppe identischer Dateien](screenshot.png)
 

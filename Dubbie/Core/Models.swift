@@ -20,9 +20,16 @@ struct SourceFolder: Identifiable, Codable, Hashable {
 }
 
 enum MediaKind: String, Codable { case image = "Bild", video = "Video" }
-enum KeepRule: String, CaseIterable, Identifiable {
-    case quality = "Auflösung & Qualität", oldest = "Älteste Datei", largest = "Größte Datei"
-    var id: String { rawValue }
+enum KeepRule: CaseIterable, Identifiable {
+    case quality, oldest, largest
+    var id: Self { self }
+    var title: String {
+        switch self {
+        case .quality: String(localized: "Resolution & quality")
+        case .oldest: String(localized: "Oldest file")
+        case .largest: String(localized: "Largest file")
+        }
+    }
 }
 struct MediaFile: Identifiable, Codable, Hashable {
     var id: String { url.path }
@@ -39,7 +46,7 @@ struct MediaFile: Identifiable, Codable, Hashable {
     var digest = ""
     var thumbnail: Data?
     var pixels: Int64 { Int64(width) * Int64(height) }
-    var dimensions: String { width > 0 ? "\(width) × \(height)" : "Auflösung unbekannt" }
+    var dimensions: String { width > 0 ? "\(width) × \(height)" : String(localized: "Unknown resolution") }
 }
 struct DuplicateGroup: Identifiable {
     var id = UUID()

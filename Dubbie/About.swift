@@ -4,7 +4,7 @@ import Foundation
 extension AboutConfiguration {
     /// Contents of the “About Dubbie” window (AboutKit).
     static let app = AboutConfiguration(
-        tagline: "Doppelte und ähnliche Fotos und Videos finden, prüfen und nachvollziehbar ablegen.",
+        tagline: String(localized: "Find, review and traceably archive duplicate and similar photos and videos."),
         links: [
             .sourceCode(URL(string: "https://github.com/dirkclemens/Dubbie")!),
             .website(URL(string: "https://www.adcore.de/public/Dubbie/landing.html")!),

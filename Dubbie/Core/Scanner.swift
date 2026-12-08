@@ -67,12 +67,12 @@ actor MediaScanner {
         for source in sources {
             try Task.checkCancellation()
             guard FileManager.default.fileExists(atPath: source.url.path) else {
-                issues.append("Quelle nicht erreichbar: \(source.url.path)"); continue
+                issues.append(String(localized: "Source not reachable: \(source.url.path)")); continue
             }
             var enumerationErrors: [String] = []
             guard let enumerator = FileManager.default.enumerator(at: source.url, includingPropertiesForKeys: keys, options: [.skipsHiddenFiles, .skipsPackageDescendants], errorHandler: { url, error in
                 enumerationErrors.append("\(url.path): \(error.localizedDescription)"); return true
-            }) else { issues.append("Quelle nicht lesbar: \(source.url.path)"); continue }
+            }) else { issues.append(String(localized: "Source not readable: \(source.url.path)")); continue }
             while let url = enumerator.nextObject() as? URL {
                 try Task.checkCancellation()
                 if let archive, isInside(url, archive) { enumerator.skipDescendants(); continue }
@@ -85,12 +85,12 @@ actor MediaScanner {
                     let filePath = canonicalPath(url)
                     let prefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
                     guard filePath.hasPrefix(prefix) else {
-                        issues.append("Pfad kann keiner Quelle zugeordnet werden: \(url.path)"); continue
+                        issues.append(String(localized: "Path cannot be assigned to a source: \(url.path)")); continue
                     }
                     let path = String(filePath.dropFirst(prefix.count))
                     files.append(MediaFile(url: url, sourceID: source.id, relativePath: path, kind: type.conforms(to: .image) ? .image : .video,
                                            bytes: Int64(values.fileSize ?? 0), modified: values.contentModificationDate ?? .distantPast, created: values.creationDate ?? .distantPast))
-                    if files.count % 100 == 0 { await progress(.init(phase: "Verzeichnisse durchsuchen", completed: files.count, total: 0, path: url.path)) }
+                    if files.count % 100 == 0 { await progress(.init(phase: String(localized: "Searching folders"), completed: files.count, total: 0, path: url.path)) }
                 } catch { issues.append("\(url.path): \(error.localizedDescription)") }
             }
             issues += enumerationErrors
@@ -101,7 +101,7 @@ actor MediaScanner {
         let sizes = Dictionary(grouping: files, by: \.bytes)
         for (index, var file) in files.enumerated() {
             try Task.checkCancellation()
-            await progress(.init(phase: "Medien analysieren", completed: index, total: files.count, path: file.url.path))
+            await progress(.init(phase: String(localized: "Analyzing media"), completed: index, total: files.count, path: file.url.path))
             do {
                 if (sizes[file.bytes]?.count ?? 0) > 1 { file.digest = try Self.digest(file.url) }
                 var prints: [VNFeaturePrintObservation] = []
@@ -115,10 +115,10 @@ actor MediaScanner {
                         if !file.digest.isEmpty { decoded[file.digest] = Fingerprint(file: file, prints: prints) }
                     }
                 }
-                catch { issues.append("Vorschau/Ähnlichkeit nicht verfügbar: \(file.url.path): \(error.localizedDescription)") }
+                catch { issues.append(String(localized: "Preview/similarity not available: \(file.url.path): \(error.localizedDescription)")) }
                 let current = try file.url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
                 guard Int64(current.fileSize ?? -1) == file.bytes, current.contentModificationDate == file.modified else {
-                    issues.append("Während des Scans geändert, übersprungen: \(file.url.path)"); continue
+                    issues.append(String(localized: "Changed during the scan, skipped: \(file.url.path)")); continue
                 }
                 fingerprints.append(.init(file: file, prints: prints))
             } catch is CancellationError { throw CancellationError() }
@@ -136,7 +136,7 @@ actor MediaScanner {
         clusters.sort { fingerprints[$0[0]].file.url.path < fingerprints[$1[0]].file.url.path }
         var indexes: [MediaKind: SimilarityIndex] = [:]
         if similar {
-            await progress(.init(phase: "Vergleichsindex aufbauen", completed: 0, total: 0, path: ""))
+            await progress(.init(phase: String(localized: "Building comparison index"), completed: 0, total: 0, path: ""))
             for kind in [MediaKind.image, .video] {
                 let items = clusters.indices.compactMap { i -> (Int, VNFeaturePrintObservation)? in
                     let entry = fingerprints[clusters[i][0]]
@@ -149,7 +149,7 @@ actor MediaScanner {
         var assigned = Set<Int>()
         for i in clusters.indices where !assigned.contains(i) {
             try Task.checkCancellation()
-            await progress(.init(phase: "Versionen vergleichen", completed: i, total: clusters.count, path: fingerprints[clusters[i][0]].file.url.lastPathComponent))
+            await progress(.init(phase: String(localized: "Comparing versions"), completed: i, total: clusters.count, path: fingerprints[clusters[i][0]].file.url.lastPathComponent))
             var members = clusters[i]
             let anchor = fingerprints[clusters[i][0]]
             if similar, !anchor.prints.isEmpty {

@@ -2,19 +2,34 @@ import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
 
+enum ReviewFilter: CaseIterable, Identifiable {
+    case unreviewed, deferred, all, exact, similar, reviewed
+    var id: Self { self }
+    var title: String {
+        switch self {
+        case .unreviewed: String(localized: "Unreviewed")
+        case .deferred: String(localized: "Postponed")
+        case .all: String(localized: "All groups")
+        case .exact: String(localized: "Exact duplicates")
+        case .similar: String(localized: "Similar media")
+        case .reviewed: String(localized: "Reviewed")
+        }
+    }
+}
+
 @MainActor @Observable final class AppModel {
     var sources: [SourceFolder] = []
     var archive: SourceFolder?
     var groups: [DuplicateGroup] = []
     var selectedGroup: UUID?
     var focusedFileID: String?
-    var filter = "Ungeprüft"
+    var filter = ReviewFilter.unreviewed
     var search = ""
     struct ReviewUndo {
         var groups: [DuplicateGroup]
         var selection: UUID?
         var focus: String?
-        var filter: String
+        var filter: ReviewFilter
         var search: String
         var rule: KeepRule
     }
@@ -26,12 +41,12 @@ import UniformTypeIdentifiers
         groups.filter { group in
             let matches: Bool
             switch filter {
-            case "Ungeprüft": matches = !group.reviewed && !group.deferred
-            case "Zurückgestellt": matches = group.deferred && !group.reviewed
-            case "Geprüft": matches = group.reviewed
-            case "Exakte Duplikate": matches = group.exact
-            case "Ähnliche Medien": matches = !group.exact
-            default: matches = true
+            case .unreviewed: matches = !group.reviewed && !group.deferred
+            case .deferred: matches = group.deferred && !group.reviewed
+            case .reviewed: matches = group.reviewed
+            case .exact: matches = group.exact
+            case .similar: matches = !group.exact
+            case .all: matches = true
             }
             return matches && (search.isEmpty || group.files.contains { $0.url.path.localizedCaseInsensitiveContains(search) })
         }
@@ -45,7 +60,7 @@ import UniformTypeIdentifiers
     var threshold: Double = 0.4
     var rule: KeepRule = .quality
     var busy = false
-    var phase = "Bereit"
+    var phase = String(localized: "Ready")
     var path = ""
     var completed = 0
     var total = 0
@@ -71,20 +86,20 @@ import UniformTypeIdentifiers
     }
     func addSources() {
         let panel = NSOpenPanel(); panel.canChooseDirectories = true; panel.canChooseFiles = false
-        panel.allowsMultipleSelection = true; panel.message = "Lokale Ordner oder im Finder eingebundene Netzwerkfreigaben auswählen."
+        panel.allowsMultipleSelection = true; panel.message = String(localized: "Choose local folders or network shares mounted in the Finder.")
         guard panel.runModal() == .OK else { return }
         for url in panel.urls {
-            if sources.contains(where: { isInside(url, $0.url) || isInside($0.url, url) }) { message = "Überlappende Quellen werden nicht hinzugefügt: \(url.path)"; continue }
-            if let archive, isInside(url, archive.url) || isInside(archive.url, url) { message = "Quelle und Ablage dürfen sich nicht überlappen."; continue }
+            if sources.contains(where: { isInside(url, $0.url) || isInside($0.url, url) }) { message = String(localized: "Overlapping sources are not added: \(url.path)"); continue }
+            if let archive, isInside(url, archive.url) || isInside(archive.url, url) { message = String(localized: "Source and archive must not overlap."); continue }
             sources.append(SourceFolder(url: url))
         }
         groups = []; resetReview(); persist()
     }
     func chooseArchive() {
         let panel = NSOpenPanel(); panel.canChooseDirectories = true; panel.canChooseFiles = false; panel.canCreateDirectories = true
-        panel.message = "Separaten Ablageordner außerhalb der Quellen wählen."
+        panel.message = String(localized: "Choose a separate archive folder outside the sources.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        guard !sources.contains(where: { isInside(url, $0.url) || isInside($0.url, url) }) else { message = "Die Ablage muss außerhalb aller Quellen liegen."; return }
+        guard !sources.contains(where: { isInside(url, $0.url) || isInside($0.url, url) }) else { message = String(localized: "The archive must be outside all sources."); return }
         archive = SourceFolder(url: url); persist()
     }
     func scopes() -> [URL] {
@@ -92,8 +107,8 @@ import UniformTypeIdentifiers
     }
     func scan() {
         guard !busy, !sources.isEmpty else { return }
-        resetReview(); filter = "Ungeprüft"; search = ""
-        busy = true; groups = []; selectedGroup = nil; issues = []; scanned = 0; completed = 0; total = 0; phase = "Verzeichnisse durchsuchen"
+        resetReview(); filter = .unreviewed; search = ""
+        busy = true; groups = []; selectedGroup = nil; issues = []; scanned = 0; completed = 0; total = 0; phase = String(localized: "Searching folders")
         let access = scopes(); let inputs = sources; let archiveURL = archive?.url
         let similar = similar; let threshold = Float(threshold); let rule = rule
         task = Task {
@@ -103,9 +118,9 @@ import UniformTypeIdentifiers
                     await self.update(p)
                 }
                 groups = result.groups; issues = result.issues; scanned = result.count; selectedGroup = groups.first?.id
-                phase = "Scan abgeschlossen"
-            } catch is CancellationError { phase = "Scan abgebrochen" }
-            catch { phase = "Scan fehlgeschlagen"; message = error.localizedDescription }
+                phase = String(localized: "Scan finished")
+            } catch is CancellationError { phase = String(localized: "Scan cancelled") }
+            catch { phase = String(localized: "Scan failed"); message = error.localizedDescription }
         }
     }
     func update(_ p: ScanProgress) { phase = p.phase; completed = p.completed; total = p.total; path = p.path }
@@ -138,7 +153,7 @@ import UniformTypeIdentifiers
     func advance(after id: UUID) {
         // Continue in scan order, wrapping to earlier unfinished groups when needed.
         guard let index = groups.firstIndex(where: { $0.id == id }) else { reconcileSelection(); return }
-        let candidates = Set(visibleGroups.filter { !$0.reviewed && (!$0.deferred || filter == "Zurückgestellt") && $0.id != id }.map(\.id))
+        let candidates = Set(visibleGroups.filter { !$0.reviewed && (!$0.deferred || filter == .deferred) && $0.id != id }.map(\.id))
         let order = Array(groups.dropFirst(index + 1)) + Array(groups.prefix(index))
         selectGroup(order.first { candidates.contains($0.id) }?.id)
     }
@@ -199,7 +214,7 @@ import UniformTypeIdentifiers
         guard !busy, let archive, !selectedFiles.isEmpty else { return }
         let pending = groups.filter(\.reviewed); let inputs = sources; let access = scopes()
         reviewHistory = []
-        busy = true; phase = "Dateien sicher ablegen"; total = 0
+        busy = true; phase = String(localized: "Archiving files safely"); total = 0
         task = Task {
             defer { access.forEach { $0.stopAccessingSecurityScopedResource() }; busy = false; path = "" }
             do {
@@ -212,27 +227,27 @@ import UniformTypeIdentifiers
                     if attempted { groups[i].reviewed = false }
                 }
                 groups.removeAll { $0.files.count < 2 }; reconcileSelection()
-                phase = "\(result.moved.count) Dateien abgelegt"
-                message = "\(result.moved.count) Dateien verschoben. Das Protokoll liegt in der Ablage.\(result.issues.isEmpty ? "" : " Bitte Hinweise prüfen.")"
-            } catch { message = error.localizedDescription; phase = "Ablage angehalten" }
+                phase = String(localized: "\(result.moved.count) files archived")
+                message = [String(localized: "\(result.moved.count) files moved. The log is in the archive."), result.issues.isEmpty ? nil : String(localized: "Please check the notes.")].compactMap { $0 }.joined(separator: " ")
+            } catch { message = error.localizedDescription; phase = String(localized: "Archiving stopped") }
         }
     }
     func setPath(_ p: String) { path = p }
     func restore() {
         guard !busy else { return }
         let panel = NSOpenPanel(); panel.canChooseDirectories = true; panel.canChooseFiles = false
-        panel.message = "Dubbie-Sitzungsordner auswählen, der Dubbie-Protokoll.json enthält. Originalordner müssen als Quellen freigegeben sein."
+        panel.message = String(localized: "Choose the Dubbie session folder that contains Dubbie-Protokoll.json. The original folders must be added as sources.")
         guard panel.runModal() == .OK, let folder = panel.url else { return }
         let access = scopes(); let extra = folder.startAccessingSecurityScopedResource(); let roots = sources.map(\.url)
         reviewHistory = []
-        busy = true; phase = "Originale wiederherstellen"; total = 0
+        busy = true; phase = String(localized: "Restoring originals"); total = 0
         task = Task {
             defer { access.forEach { $0.stopAccessingSecurityScopedResource() }; if extra { folder.stopAccessingSecurityScopedResource() }; busy = false; path = "" }
             do {
                 let warnings = try await archiver.restore(journalURL: folder.appendingPathComponent("Dubbie-Protokoll.json"), authorizedSources: roots) { p in await self.setPath(p) }
-                issues += warnings; groups = []; phase = "Wiederherstellung beendet"
-                message = warnings.isEmpty ? "Originale wiederhergestellt. Ablagekopien bleiben erhalten." : "Wiederherstellung beendet. Bitte Hinweise prüfen."
-            } catch { message = error.localizedDescription; phase = "Wiederherstellung fehlgeschlagen" }
+                issues += warnings; groups = []; phase = String(localized: "Restore finished")
+                message = warnings.isEmpty ? String(localized: "Originals restored. The archive copies are kept.") : String(localized: "Restore finished. Please check the notes.")
+            } catch { message = error.localizedDescription; phase = String(localized: "Restore failed") }
         }
     }
 }

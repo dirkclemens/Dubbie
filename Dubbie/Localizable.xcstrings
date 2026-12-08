@@ -1,0 +1,1432 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld / %lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld approved · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld freigegeben · %@"
+          }
+        }
+      }
+    },
+    "%lld files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Dateien"
+          }
+        }
+      }
+    },
+    "%lld files archived" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file archived"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files archived"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Datei abgelegt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Dateien abgelegt"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files moved. The log is in the archive." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file moved. The log is in the archive."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files moved. The log is in the archive."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Datei verschoben. Das Protokoll liegt in der Ablage."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Dateien verschoben. Das Protokoll liegt in der Ablage."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files · %@" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files · %@"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Datei · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Dateien · %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld notes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld note"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notes"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Hinweis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Hinweise"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld reviewed · %lld postponed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld geprüft · %lld zurückgestellt"
+          }
+        }
+      }
+    },
+    "%lld to archive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld zur Ablage"
+          }
+        }
+      }
+    },
+    "%lld versions · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Versionen · %@"
+          }
+        }
+      }
+    },
+    "1. Add source folders\n2. Compare images and videos\n3. Review the selection and archive it traceably" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Quellordner hinzufügen\n2. Bilder und Videos vergleichen\n3. Auswahl prüfen und nachvollziehbar ablegen"
+          }
+        }
+      }
+    },
+    "1–9 Keep · ↑↓ File · Space Preview · ⌘Z Undo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1–9 Behalten · ↑↓ Datei · Leertaste Vorschau · ⌘Z Rückgängig"
+          }
+        }
+      }
+    },
+    "ARCHIVE" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ABLAGE"
+          }
+        }
+      }
+    },
+    "Add Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner hinzufügen"
+          }
+        }
+      }
+    },
+    "Add your photo collections and video libraries." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge deine Fotosammlungen und Videomediatheken hinzu."
+          }
+        }
+      }
+    },
+    "All groups" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Gruppen"
+          }
+        }
+      }
+    },
+    "Analyzing media" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medien analysieren"
+          }
+        }
+      }
+    },
+    "Approve & Next ↵" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freigeben & weiter ↵"
+          }
+        }
+      }
+    },
+    "Approved files are only moved once you choose “Move to Archive”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freigegebene Dateien werden erst mit „Auswahl ablegen“ verschoben."
+          }
+        }
+      }
+    },
+    "Archive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablegen"
+          }
+        }
+      }
+    },
+    "Archive and source folders must not contain each other." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablage und Quellordner dürfen einander nicht enthalten."
+          }
+        }
+      }
+    },
+    "Archiving files safely" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien sicher ablegen"
+          }
+        }
+      }
+    },
+    "Archiving stopped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablage angehalten"
+          }
+        }
+      }
+    },
+    "Building comparison index" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleichsindex aufbauen"
+          }
+        }
+      }
+    },
+    "COMPARISON" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VERGLEICH"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Change Archive Folder…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablageordner ändern …"
+          }
+        }
+      }
+    },
+    "Changed during the scan, skipped: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während des Scans geändert, übersprungen: %@"
+          }
+        }
+      }
+    },
+    "Check the suggestions. You decide which files stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe die Vorschläge. Du entscheidest, welche Dateien bleiben."
+          }
+        }
+      }
+    },
+    "Checksum of the archive copy does not match: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfsumme der Ablagekopie stimmt nicht: %@"
+          }
+        }
+      }
+    },
+    "Choose Archive Folder…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablageordner wählen …"
+          }
+        }
+      }
+    },
+    "Choose a separate archive folder outside the sources." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separaten Ablageordner außerhalb der Quellen wählen."
+          }
+        }
+      }
+    },
+    "Choose a separate folder that keeps the sorted-out files." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separaten Ordner zum Aufbewahren der aussortierten Dateien wählen."
+          }
+        }
+      }
+    },
+    "Choose local folders or network shares mounted in the Finder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokale Ordner oder im Finder eingebundene Netzwerkfreigaben auswählen."
+          }
+        }
+      }
+    },
+    "Choose the Dubbie session folder that contains Dubbie-Protokoll.json. The original folders must be added as sources." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dubbie-Sitzungsordner auswählen, der Dubbie-Protokoll.json enthält. Originalordner müssen als Quellen freigegeben sein."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Comparing versions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versionen vergleichen"
+          }
+        }
+      }
+    },
+    "Connect network shares in the Finder first.\nHidden files, packages and symbolic links are skipped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkfreigaben zuerst im Finder verbinden.\nVersteckte Dateien, Pakete und symbolische Links werden übersprungen."
+          }
+        }
+      }
+    },
+    "Created %@ · Modified %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstellt %@ · Geändert %@"
+          }
+        }
+      }
+    },
+    "Detect similar media" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ähnliche Medien erkennen"
+          }
+        }
+      }
+    },
+    "Dubbie" : {
+      "shouldTranslate" : false
+    },
+    "Everything stays on your drives.\nNo uploads. No permanent deletion." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles bleibt auf deinen Laufwerken.\nKeine Uploads. Kein endgültiges Löschen."
+          }
+        }
+      }
+    },
+    "Exact duplicates" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exakte Duplikate"
+          }
+        }
+      }
+    },
+    "File changed since the scan: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei seit dem Scan verändert: %@"
+          }
+        }
+      }
+    },
+    "Find duplicate files and similar versions in your collection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finde doppelte Dateien und ähnliche Versionen in deiner Sammlung."
+          }
+        }
+      }
+    },
+    "Find, review and traceably archive duplicate and similar photos and videos." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppelte und ähnliche Fotos und Videos finden, prüfen und nachvollziehbar ablegen."
+          }
+        }
+      }
+    },
+    "Group" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppe"
+          }
+        }
+      }
+    },
+    "Groups" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen"
+          }
+        }
+      }
+    },
+    "Identical content" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identischer Inhalt"
+          }
+        }
+      }
+    },
+    "Identical files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identische Dateien"
+          }
+        }
+      }
+    },
+    "Images, plus three frames per video. Similarity is a suggestion." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder sowie drei Vergleichsbilder pro Video. Ähnlichkeit ist ein Vorschlag."
+          }
+        }
+      }
+    },
+    "Invalid selection: one version has to be kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungültige Auswahl: Es muss eine Version erhalten bleiben."
+          }
+        }
+      }
+    },
+    "Keep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behalten"
+          }
+        }
+      }
+    },
+    "Keep All · K" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle behalten · K"
+          }
+        }
+      }
+    },
+    "Keep This One" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese behalten"
+          }
+        }
+      }
+    },
+    "Large preview (Space)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Große Vorschau (Leertaste)"
+          }
+        }
+      }
+    },
+    "Largest file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größte Datei"
+          }
+        }
+      }
+    },
+    "Later · S" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Später · S"
+          }
+        }
+      }
+    },
+    "Lenient" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tolerant"
+          }
+        }
+      }
+    },
+    "Media" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medien"
+          }
+        }
+      }
+    },
+    "More overview. Fewer doubles." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr Überblick. Weniger doppelt."
+          }
+        }
+      }
+    },
+    "Move Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt verschieben"
+          }
+        }
+      }
+    },
+    "Move Selection to the Archive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswahl in die Ablage verschieben"
+          }
+        }
+      }
+    },
+    "Move to Archive…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswahl ablegen …"
+          }
+        }
+      }
+    },
+    "Next group (→)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Gruppe (→)"
+          }
+        }
+      }
+    },
+    "No further duplicates were found with these settings. The notes may list skipped files." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diese Einstellungen wurden keine weiteren Duplikate gefunden. Hinweise können übersprungene Dateien enthalten."
+          }
+        }
+      }
+    },
+    "No groups to compare" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Vergleichsgruppen vorhanden"
+          }
+        }
+      }
+    },
+    "No more groups in this view" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine weitere Gruppe in dieser Ansicht"
+          }
+        }
+      }
+    },
+    "Notes on this run" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise zum Durchlauf"
+          }
+        }
+      }
+    },
+    "Notice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweis"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Oldest file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Älteste Datei"
+          }
+        }
+      }
+    },
+    "Only approved groups are processed. Each source file is removed after its copy has been verified. The version marked Keep stays where it is." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur freigegebene Gruppen werden verarbeitet. Nach einer verifizierten Kopie wird die jeweilige Quelldatei entfernt. Die als Behalten markierte Version bleibt am ursprünglichen Ort."
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen"
+          }
+        }
+      }
+    },
+    "Original and duplicate no longer match." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original und Duplikat stimmen nicht mehr überein."
+          }
+        }
+      }
+    },
+    "Original location not approved or archive path invalid." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originalziel nicht freigegeben oder Ablagepfad ungültig."
+          }
+        }
+      }
+    },
+    "Originals restored. The archive copies are kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originale wiederhergestellt. Ablagekopien bleiben erhalten."
+          }
+        }
+      }
+    },
+    "Overlapping sources are not added: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überlappende Quellen werden nicht hinzugefügt: %@"
+          }
+        }
+      }
+    },
+    "Path cannot be assigned to a source: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfad kann keiner Quelle zugeordnet werden: %@"
+          }
+        }
+      }
+    },
+    "Please check the notes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte Hinweise prüfen."
+          }
+        }
+      }
+    },
+    "Postponed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurückgestellt"
+          }
+        }
+      }
+    },
+    "Prefer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevorzugen"
+          }
+        }
+      }
+    },
+    "Preview/similarity not available: %@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau/Ähnlichkeit nicht verfügbar: %@: %@"
+          }
+        }
+      }
+    },
+    "Previous group (←)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorherige Gruppe (←)"
+          }
+        }
+      }
+    },
+    "Quality is estimated from resolution and file size." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualität wird anhand von Auflösung und Dateigröße geschätzt."
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereit"
+          }
+        }
+      }
+    },
+    "Resolution & quality" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auflösung & Qualität"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restore failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellung fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Restore finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellung beendet"
+          }
+        }
+      }
+    },
+    "Restore finished. Please check the notes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellung beendet. Bitte Hinweise prüfen."
+          }
+        }
+      }
+    },
+    "Restoring originals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originale wiederherstellen"
+          }
+        }
+      }
+    },
+    "Review Postponed Groups" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurückgestellte Gruppen prüfen"
+          }
+        }
+      }
+    },
+    "Review queue finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfwarteschlange erledigt"
+          }
+        }
+      }
+    },
+    "Reviewed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geprüft"
+          }
+        }
+      }
+    },
+    "Room for your best memories." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platz für die besten Erinnerungen."
+          }
+        }
+      }
+    },
+    "SHA-256 matches. Choose the file that should stay where it is." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256 stimmt überein. Wähle die Datei, die an ihrem jetzigen Ort bleiben soll."
+          }
+        }
+      }
+    },
+    "SOURCE FOLDERS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUELLORDNER"
+          }
+        }
+      }
+    },
+    "Scan Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut scannen"
+          }
+        }
+      }
+    },
+    "Scan Collection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammlung scannen"
+          }
+        }
+      }
+    },
+    "Scan cancelled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan abgebrochen"
+          }
+        }
+      }
+    },
+    "Scan failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Scan finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan abgeschlossen"
+          }
+        }
+      }
+    },
+    "Search name or path" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name oder Pfad suchen"
+          }
+        }
+      }
+    },
+    "Searching folders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verzeichnisse durchsuchen"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeigen"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Finder zeigen"
+          }
+        }
+      }
+    },
+    "Similar media" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ähnliche Medien"
+          }
+        }
+      }
+    },
+    "Similar versions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ähnliche Versionen"
+          }
+        }
+      }
+    },
+    "Source and archive must not overlap." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle und Ablage dürfen sich nicht überlappen."
+          }
+        }
+      }
+    },
+    "Source not reachable: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle nicht erreichbar: %@"
+          }
+        }
+      }
+    },
+    "Source not readable: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle nicht lesbar: %@"
+          }
+        }
+      }
+    },
+    "Strict" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streng"
+          }
+        }
+      }
+    },
+    "The archive copy was changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablagekopie wurde verändert."
+          }
+        }
+      }
+    },
+    "The archive gets a unique folder per source and keeps the original subfolders. A JSON log makes restoring possible." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Ablage erhält pro Quelle eine eindeutige Ordnerkennung und die ursprünglichen Unterordner. Ein JSON-Protokoll ermöglicht die Wiederherstellung."
+          }
+        }
+      }
+    },
+    "The archive must be outside all sources." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Ablage muss außerhalb aller Quellen liegen."
+          }
+        }
+      }
+    },
+    "The destination already exists or is invalid: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel existiert bereits oder ist ungültig: %@"
+          }
+        }
+      }
+    },
+    "The original path is occupied; it will not be overwritten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originalpfad ist belegt; wird nicht überschrieben."
+          }
+        }
+      }
+    },
+    "The restored copy could not be verified." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederhergestellte Kopie konnte nicht verifiziert werden."
+          }
+        }
+      }
+    },
+    "The source file changed while it was being copied." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelldatei wurde beim Kopieren geändert."
+          }
+        }
+      }
+    },
+    "The source file is outside the approved folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelldatei liegt außerhalb des freigegebenen Ordners."
+          }
+        }
+      }
+    },
+    "Undo Decision" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entscheidung rückgängig"
+          }
+        }
+      }
+    },
+    "Undo Last Decision (⌘Z)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Entscheidung rückgängig (⌘Z)"
+          }
+        }
+      }
+    },
+    "Undo last review decision (⌘Z)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Prüfentscheidung rückgängig (⌘Z)"
+          }
+        }
+      }
+    },
+    "Unknown log version." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannte Protokollversion."
+          }
+        }
+      }
+    },
+    "Unknown resolution" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auflösung unbekannt"
+          }
+        }
+      }
+    },
+    "Unreadable or changed files are skipped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht lesbare oder veränderte Dateien werden übersprungen."
+          }
+        }
+      }
+    },
+    "Unreviewed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungeprüft"
+          }
+        }
+      }
+    },
+    "Visual comparison suggests possible versions. Check subject, edit, sound and metadata yourself; they may differ." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optischer Vergleich liefert mögliche Versionen. Prüfe Motiv, Schnitt, Ton und Metadaten selbst; diese können sich unterscheiden."
+          }
+        }
+      }
+    },
+    "Visually similar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visuell ähnlich"
+          }
+        }
+      }
+    },
+    "Your collection. A clear overview." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Sammlung. Ein klarer Überblick."
+          }
+        }
+      }
+    },
+    "to archive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zur Ablage"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
