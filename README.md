@@ -70,7 +70,7 @@ Die App kopiert eine ausgewählte Datei zunächst vollständig, überprüft die 
 
 ## Entwickeln und bauen
 
-`Dubbie.xcodeproj` in Xcode öffnen, Scheme **Dubbie** wählen. Das Projekt verwendet Xcodes JSON-Projektformat (`project.xcproj`, Xcode 27). Die Ziel-App benötigt macOS 15; zum Bauen wird das hier verwendete Xcode 27.2 benötigt. Die Sandbox erlaubt nur vom Benutzer ausgewählte Ordner, deren gespeicherte Freigaben und ausgehende Netzwerkverbindungen für die Update-Prüfung. Eingebunden sind die Packages [AboutKit](https://github.com/dirkclemens/AboutKit) und UpdateKit (derzeit als lokaler Ordner `../UpdateKit`). `./build-release.zsh` baut die Release-Version und installiert sie nach `/Applications`.
+`Dubbie.xcodeproj` in Xcode öffnen, Scheme **Dubbie** wählen. Das Projekt verwendet Xcodes JSON-Projektformat (`project.xcproj`, Xcode 27). Die Ziel-App benötigt macOS 15; zum Bauen wird das hier verwendete Xcode 27.2 benötigt. Die Sandbox erlaubt nur vom Benutzer ausgewählte Ordner, deren gespeicherte Freigaben und ausgehende Netzwerkverbindungen für die Update-Prüfung. Eingebunden sind die Packages [AboutKit](https://github.com/dirkclemens/AboutKit) und [UpdateKit](https://github.com/dirkclemens/UpdateKit). `./build-release.zsh` baut die Release-Version und installiert sie nach `/Applications`.
 
 Universal-Build ohne Distributionssignatur:
 
