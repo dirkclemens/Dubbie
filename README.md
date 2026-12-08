@@ -1,6 +1,18 @@
 # Dubbie
 
-Native SwiftUI-App für macOS 15 oder neuer, für Apple Silicon und Intel.
+Doppelte und ähnliche Fotos und Videos finden, prüfen und nachvollziehbar ablegen. Native SwiftUI-App für macOS 15 oder neuer, für Apple Silicon und Intel.
+
+![Dubbie mit einer Gruppe identischer Dateien](screenshot.png)
+
+## Download
+
+Ein fertiger Build liegt auf der [Releases-Seite](https://github.com/dirkclemens/Dubbie/releases/latest) als `Dubbie.dmg` (ad-hoc signiert, universal). Er ist nicht von Apple notarisiert, deshalb blockiert macOS den ersten Start. Quarantäne vor dem Öffnen entfernen:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Dubbie.app
+```
+
+Beim Start und danach täglich fragt die App bei adcore.de nach einer neuen Version und bietet sie gegebenenfalls als Download an (auch über „Nach Updates suchen …“ im App-Menü).
 
 ## Benutzung
 
@@ -58,7 +70,7 @@ Die App kopiert eine ausgewählte Datei zunächst vollständig, überprüft die 
 
 ## Entwickeln und bauen
 
-`Dubbie.xcodeproj` in Xcode öffnen, Scheme **Dubbie** wählen. Das Projekt verwendet Xcodes JSON-Projektformat (`project.xcproj`, Xcode 27). Die Ziel-App benötigt macOS 15; zum Bauen wird das hier verwendete Xcode 27.2 benötigt. Sandbox-Rechte erlauben ausschließlich vom Benutzer ausgewählte Ordner und deren gespeicherte Freigaben.
+`Dubbie.xcodeproj` in Xcode öffnen, Scheme **Dubbie** wählen. Das Projekt verwendet Xcodes JSON-Projektformat (`project.xcproj`, Xcode 27). Die Ziel-App benötigt macOS 15; zum Bauen wird das hier verwendete Xcode 27.2 benötigt. Die Sandbox erlaubt nur vom Benutzer ausgewählte Ordner, deren gespeicherte Freigaben und ausgehende Netzwerkverbindungen für die Update-Prüfung. Eingebunden sind die Packages [AboutKit](https://github.com/dirkclemens/AboutKit) und UpdateKit (derzeit als lokaler Ordner `../UpdateKit`). `./build-release.zsh` baut die Release-Version und installiert sie nach `/Applications`.
 
 Universal-Build ohne Distributionssignatur:
 
@@ -80,3 +92,7 @@ Für die Verteilung auf andere Macs sind eine passende Developer-ID-Signierung u
 Die ausführbaren Integrationstests erzeugen temporäre Bilder und H.264-Videos. Sie prüfen rekursive Suche, Überspringen von Symlinks, exakte und visuelle Duplikate, Auflösungsempfehlung, manuelle Freigabe, verifizierte Ablage, Unterordnerzuordnung, bitgenaue Wiederherstellung und Schutz geänderter Quellen sowie überlappender Ablageziele. Zusätzliche Warteschlangentests prüfen Freigabe und automatisches Weitergehen, Suchfilter, Zurückstellen, Alle-behalten, Dateifokus und mehrstufiges Rückgängig. Temporäre Testdateien werden entfernt. Der Testprozess benötigt Zugriff auf lokale Vision- und Videodienste.
 
 Universal-Build und Kernprüfungen wurden unter der installierten macOS-Version ausgeführt. Die Laufzeit auf macOS 15, ein echter Intel-Mac sowie reale SMB/NFS-Unterbrechungen wurden noch nicht separat getestet.
+
+## Lizenz
+
+[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), siehe [LICENSE](LICENSE). Für nichtkommerzielle Nutzung frei; kommerzielle Nutzung erfordert eine separate Lizenz des Autors.

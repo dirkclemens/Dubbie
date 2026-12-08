@@ -5,11 +5,25 @@
     "Release",
   ],
   "localizations": {
-    "development": "en",
+    "development": "de",
     "supported": [
       "Base",
+      "de",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "../UpdateKit",
+    },
+    {
+      "kind": "remote",
+      "repository": "https://github.com/dirkclemens/AboutKit",
+      "version": {
+        "up-to-next-major-version": "1.0.0",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "Dubbie", "target-membership": [ "Dubbie" ] },
     {
@@ -30,6 +44,26 @@
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "script",
+          "name": "Build counter",
+          "shell": "/bin/sh",
+          "script": "# Build counter: +1 on every build. The count lives in .buildcounter (ignored by Git) and is\n# written into the built Info.plist as ADBuildCounter; AboutKit shows it as \"\u00b7 Build N\".\ncounter_file=\"${SRCROOT}/.buildcounter\"\nn=$(( $(cat \"$counter_file\" 2>/dev/null || echo 0) + 1 ))\necho \"$n\" > \"$counter_file\"\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n/usr/libexec/PlistBuddy -c \"Delete :ADBuildCounter\" \"$plist\" 2>/dev/null || true\n/usr/libexec/PlistBuddy -c \"Add :ADBuildCounter integer $n\" \"$plist\"\necho \"Build counter: $n\"\n",
+          "input-paths": [
+            "$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+          ],
+        },
+      ],
+      "package-product-members": [
+        {
+          "package": "AboutKit",
+          "product-name": "AboutKit",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "UpdateKit",
+          "product-name": "UpdateKit",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
@@ -38,7 +72,9 @@
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "ENABLE_PREVIEWS": "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
         "ENABLE_USER_SELECTED_FILES": "readwrite",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_CFBundleDisplayName": "Dubbie",

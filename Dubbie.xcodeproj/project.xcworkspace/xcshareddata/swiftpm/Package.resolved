@@ -1,0 +1,15 @@
+{
+  "originHash" : "1ef6c12deb4ab088df942ef1c092b4a432584360b65c12e22545f4759b259247",
+  "pins" : [
+    {
+      "identity" : "aboutkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/dirkclemens/AboutKit",
+      "state" : {
+        "revision" : "ac805889d86cf16720e75a6f76ae0152e907f957",
+        "version" : "1.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}
